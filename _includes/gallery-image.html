@@ -1,0 +1,24 @@
+{%- assign image_parts = include.post.content | split: '<img' -%}
+{%- assign remote_image = nil -%}
+{%- assign local_image = nil -%}
+{%- for part in image_parts offset: 1 -%}
+  {%- assign tag = part | split: '>' | first -%}
+  {%- if tag contains ' src="' -%}
+    {%- assign source = tag | split: ' src="' | last | split: '"' | first | strip -%}
+  {%- elsif tag contains " src='" -%}
+    {%- assign source = tag | split: " src='" | last | split: "'" | first | strip -%}
+  {%- else -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- assign source = source | replace: 'http://www.thtyle.com/assets/', '/assets/' | replace: 'http://thtyle.com/assets/', '/assets/' | replace: 'https://www.thtyle.com/assets/', '/assets/' | replace: 'https://thtyle.com/assets/', '/assets/' -%}
+  {%- assign local_path = source | split: '?' | first | split: '#' | first -%}
+  {%- assign prefix = local_path | slice: 0, 8 -%}
+  {%- if prefix == '/assets/' and include.local_paths contains local_path -%}
+    {%- assign local_image = source | relative_url -%}
+    {%- break -%}
+  {%- endif -%}
+  {%- if prefix == 'https://' and remote_image == nil -%}
+    {%- assign remote_image = source -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- local_image | default: remote_image -}}

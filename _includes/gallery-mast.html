@@ -1,0 +1,8 @@
+<header class="gallery-mast">
+  {% if page.url == '/' %}<h1 class="gallery-mast-heading">{% endif %}
+  <a class="gallery-wordmark" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>THTYLE</a>
+  {% if page.url == '/' %}</h1>{% endif %}
+  <nav aria-label="메뉴">
+    <a href="{{ '/info/' | relative_url }}"{% if page.url == '/info/' %} aria-current="page"{% endif %}>About</a>
+  </nav>
+</header>

@@ -1,0 +1,10 @@
+{% assign gallery_url = '/' | relative_url %}
+<nav class="gallery-filters" aria-label="글 카테고리">
+  <a href="{{ gallery_url }}" data-category=""{% if page.url == '/' %} aria-current="true"{% endif %}>전체</a>
+  {% assign gallery_categories = site.categories | sort %}
+  {% for category in gallery_categories %}
+    {% assign name = category[0] %}
+    {% assign old_anchor = name | downcase | url_escape | strip | replace: ' ', '-' %}
+    <a href="{{ gallery_url }}?category={{ name | url_encode }}" data-category="{{ name | escape }}" data-category-anchor="{{ old_anchor | escape }}"{% if page.categories contains name %} class="post-category"{% endif %}>{{ name | escape }}</a>
+  {% endfor %}
+</nav>
