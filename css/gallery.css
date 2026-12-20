@@ -22,7 +22,7 @@
 .gallery-card.has-image .gallery-card-footer { align-self: end; padding: max(5px, 6cqi); background: linear-gradient(transparent, rgba(12, 12, 12, .88) 30%); color: #fff; }
 .gallery-card.has-image .gallery-title { font: 700 clamp(9px, 11.7cqi, 11px)/1.17 var(--sans); letter-spacing: -.02em; margin: 5px 0 2px; -webkit-line-clamp: 3; }
 .gallery-card.has-image .gallery-meta { color: #f2f2f2; }
-.gallery-controls { text-align: center; padding: 20px 0 0; }
+.gallery-controls { text-align: left; padding: 20px 0 0; }
 .gallery-controls button { padding: 7px 14px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
 .gallery-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .gallery-count { margin: 8px 0 0; color: var(--muted); font: .72rem/1.3 var(--mono); }
@@ -35,4 +35,9 @@
   .gallery-card img { transition: transform 230ms ease-out; }
   .gallery-card:hover { z-index: 1; transform: translateY(-3px); box-shadow: 0 5px 12px rgb(0 0 0 / 14%); }
   .gallery-card.has-image:hover img { transform: scale(1.06); }
+}
+
+@media (min-width: 64rem) {
+  .gallery-grid .gallery-card .gallery-title { font-size: 15px; }
+  .gallery-meta { font-size: 10px; }
 }
